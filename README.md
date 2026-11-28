@@ -1,43 +1,77 @@
-# TP-Final-programacion-2
-## Condiciones generales:
-El trabajo deberá realizarse en grupos de entre 2 y 4 integrantes.
-La defensa del trabajo será individual (cada uno de los integrantes del grupo deberá tener conocimiento de cómo funciona todo el código, y ser capaz de explicar las decisiones de diseño tomadas).
-Cada exposición durará máximo 30 minutos y consta de una explicación del sistema y una pregunta a cada integrante del grupo. La exposición se tendrá en cuenta para la evaluación final del trabajo práctico.
-Deberán implementarse todos los conceptos aprendidos durante el desarrollo de las clases del cuatrimestre siendo de carácter obligatorio los siguientes conceptos:
-Realización y entrega de un Diagrama UML en el cual quede diseñado la estructura del sistema. 
-Utilización de los 4 pilares de la POO (Herencia, Polimorfismo, Abstracción y Encapsulamiento). 
-Creación de un mínimo de 6 clases en su sistema (Sin contar la clase Main, interfaces ni excepciones). 
-Implementar al menos una Colección y un Mapa. 
-Crear mínimamente 1 Clase Abstracta, 1 interfaz y 1 enumeración para implementar. 
-Aplicación del concepto de manejo de errores con al menos 2 clases de excepción personalizadas. 
-Creación y uso de una Clase Genérica. 
-Manejo de Archivos de texto o binarios o JSON para la persistencia de datos. 
-Utilización de la herramienta GIT/GITHUB para el versionado de código y el trabajo colaborativo.
+# Sistema de Administración de Hotel
 
+Aplicación de consola en Java para administrar habitaciones, reservas, check-in/check-out y pasajeros de un hotel, con persistencia en archivos **JSON**.
 
-Todos los integrantes del grupo deben hacer commits de sus cambios a medida que van subiendo funcionalidad o van arreglando código. No puede haber un solo commit con toda la funcionalidad o que un solo integrante haya subido todo el código. Todos deben de participar.
-El código fuente debe estar correctamente documentado/comentado.
+Proyecto académico grupal de la cátedra **Programación 2** — Tecnicatura Superior en Programación, UTN Facultad Regional Mar del Plata (2025).
 
-## Consigna:
-Aplicación sugerida: Sistema de administración de un hotel.
-El sistema deberá organizar un hotel, administrando sus habitaciones y los pasajeros/clientes del hotel. El sistema deberá permitir realizar reservas de habitaciones, hacer el check-in y check-out de los pasajeros, listar las habitaciones actualmente ocupadas y los datos de los ocupantes, las habitaciones disponibles, y las habitaciones que no estén disponibles por algún motivo (limpieza, reparación, desinfección, etc. Detallar el motivo).
-Deberá informar si es posible ocupar una habitación en un período determinado (consultando la ocupación y las reservas). Para los pasajeros se pide un informe que incluya nombre, DNI, origen, domicilio de origen. Opcionalmente se puede dar información sobre la historia del pasajero en el hotel (detalles de los períodos en
+---
 
+## Funcionalidades
 
- los que estuvo alojado, la habitación que ocupó, etc). Para la realización correcta del trabajo se recomienda la visita a uno o más hoteles y hablar con el dueño,
-conserje, personal de recepción, etc., para recopilar información sobre el funcionamiento de un sistema de hoteles, y saber que necesitan o necesitarán ellos del sistema. 
-En función de esas entrevistas, podrían modificarse las definiciones previstas a continuación
-- Check-in: Es el proceso de registro de un pasajero en el hotel. Se realiza cuando el pasajero llega al hotel para tomar posesión de la habitación.
-- Check-out: Es cuando el pasajero deja la habitación.
-- Pasajero: Es la persona que ocupa físicamente la habitación.
-- Ocupación: La ocupación es cuando el pasajero está pagando por la habitación.
-Normalmente comienza cuando el pasajero toma posesión de la misma, durante el
-check-in, y termina cuando el pasajero abandona la misma en el check-out.
-- Reserva: Una reserva consiste en un período de tiempo en el que la habitación será ocupada por un pasajero. Una habitación reservada no puede ser ocupada, salvo por el pasajero que la reservó, a no ser que se cancele la reserva.
+- **Usuarios con roles**: administrador y recepcionista, con permisos diferenciados.
+- **Habitaciones**: alta y baja, con tipo y estado (disponible, ocupada, en limpieza, en reparación, en desinfección), informando el motivo cuando no está disponible.
+- **Reservas**: registro y consulta de disponibilidad para un período determinado, con detección de conflictos entre reservas.
+- **Check-in y check-out** de pasajeros.
+- **Listados**: habitaciones ocupadas con sus ocupantes, habitaciones disponibles y habitaciones fuera de servicio.
+- **Informe de pasajeros**: nombre, DNI, origen y domicilio de origen, con historial de estadías en el hotel.
+- **Persistencia en JSON** y **backups** de los datos.
 
+## Stack
 
-Tipos de usuario del sistema: se prevén por lo menos 2 tipos de usuario
-- Administrador: Es el encargado de las funciones administrativas del sistema. Dentro de sus funciones está la realización del backup de la información, la creación de otros usuarios, la asignación de permisos a usuarios, etc.
-- Conserje o Recepcionista: Es la persona que atiende a los pasajeros, realiza los check-ins y check-outs, las reservas, etc. Debe poder conocer el estado de cada habitación en todo momento, y tener acceso a la carga de datos de los pasajeros del sistema.
+| Componente | Tecnología |
+|---|---|
+| Lenguaje | Java (JDK 21+) |
+| Persistencia | Archivos JSON con la librería `org.json` |
+| Modelado | Diagrama UML de clases |
+| IDE | IntelliJ IDEA |
 
-- Pasajero(opcional): Es la persona que ocupa la habitación. Podrían preverse accesos al sistema de los pasajeros para solicitar reservas de habitaciones, o para realizar consumos en las habitaciones ya ocupadas.
+## Estructura del proyecto
+
+```
+src/
+├── main/Main.java             # Punto de entrada
+├── modelo/                    # Entidades y lógica del dominio
+│   ├── Persona (abstracta), Usuario, Administrador, Recepcionista
+│   ├── Hotel, Habitacion, Reserva, Estadia
+│   ├── Sistema, Menu, Backupper, SistemBackupper
+├── interfaces/                # 8 interfaces de capacidad
+│   ├── IRegistraReservas, IHacerCheckInyCheckOut, IManejaUsuarios,
+│   │   ICambiaEstadoHabitacion, IAgrega_Quita_Habitaciones,
+│   │   IMuestraDatoHotel, IHaceBackUps, ItoJson_fromJson
+├── enums/                     # EestadoHabitacion, EtipoHabitacion
+├── exceptions/                # 10 excepciones propias del dominio
+└── persistentes/JsonUtiles    # Lectura y escritura de JSON
+```
+
+## Diseño
+
+El trabajo aplica los cuatro pilares de la programación orientada a objetos:
+
+- **Abstracción**: `Persona` es una clase abstracta de la que heredan `Usuario`, `Administrador` y `Recepcionista`.
+- **Herencia**: la jerarquía de usuarios y de estados del hotel.
+- **Polimorfismo**: las interfaces de capacidad permiten tratar distintos objetos a través del mismo contrato.
+- **Encapsulamiento**: atributos privados con acceso controlado por métodos.
+
+**Decisiones de diseño**
+
+- **Interfaces de capacidad** (`IRegistraReservas`, `IHacerCheckInyCheckOut`, …) en lugar de una interfaz única: cada clase declara exactamente lo que sabe hacer, y `Sistema` compone esas capacidades.
+- **Excepciones propias** (`ExceptionReservaConflicto`, `ExceptionHabitacionNoDisponible`, `ExceptionUsuarioNoAutorizado`, …) en vez de códigos de error: el flujo normal queda separado del manejo de casos inválidos.
+- **Persistencia desacoplada** en `JsonUtiles`, de modo que las entidades se serializan a través de `ItoJson_fromJson` sin conocer el mecanismo de guardado.
+- **Backups** encapsulados en `Backupper` / `SistemBackupper` para no mezclar la copia de seguridad con la lógica del hotel.
+
+## Cómo ejecutarlo
+
+1. Requisitos: **JDK 21+**.
+2. Clonar el repositorio y abrirlo en IntelliJ IDEA.
+3. Agregar la librería **`org.json`** al proyecto (*File → Project Structure → Libraries*).
+4. Ejecutar `src/main/Main.java`.
+
+## Limitaciones conocidas
+
+- Interfaz de consola: sin GUI ni API.
+- Persistencia en archivos locales, sin base de datos ni control de concurrencia.
+- Sin tests automatizados.
+
+## Autores
+
+Trabajo práctico grupal — cátedra Programación 2, UTN FRM.
